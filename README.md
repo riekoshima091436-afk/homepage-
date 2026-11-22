@@ -12,6 +12,7 @@
 | `lks.html` | LKS make（LKS make 眉 / LKS make リップ） |
 | `hair-removal.html` | 脱毛メニュー（都度払い / 全身脱毛コース） |
 | `other.html` | その他のメニュー（ドライヘッドスパ / IPL光フェイシャル） |
+| `yoyaku.html` | WEB予約（インスタの中でも開ける予約画面。予約の受付はApps Scriptが行う） |
 
 - `css/style.css` … 全ページ共通のデザイン（色・フォントは冒頭の `:root` で変更できます）
 - `js/main.js` … スマホ用メニューの開閉、スクロール時の表示アニメーション

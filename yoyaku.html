@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-04KNGG2RRP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-04KNGG2RRP');
+</script>
+<title>EYEBLOW SALON ARCISTA ご予約</title>
+<style>
+:root{--bg:#eefaf6;--card:#fff;--text:#27403d;--sub:#68807b;--green:#3db8a0;--deep:#0a9c98;--soft:#dff4ee;--line:#cde6df;--err:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.7;font-size:16px}
+header{background:linear-gradient(135deg,#5cc9b5,#0a9c98);color:#fff;text-align:center;padding:28px 16px}
+header .en{letter-spacing:.3em;font-size:12px}
+header h1{margin:4px 0 0;font-size:22px;letter-spacing:.08em}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+h2{font-size:17px;margin:0 0 10px;color:var(--deep)}
+h2 .n{display:inline-block;background:var(--green);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:14px;margin-right:8px}
+.cat{border:1px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden}
+.cat>button{width:100%;text-align:left;background:var(--soft);border:0;padding:12px 14px;font-size:16px;font-weight:700;color:var(--deep);cursor:pointer;display:flex;justify-content:space-between;font-family:inherit}
+.cat .body{display:none;padding:8px}
+.cat.open .body{display:block}
+.cat .cnt{font-size:13px;font-weight:400;margin-left:8px}
+.catnote{font-size:12px;color:var(--sub);padding:4px 6px 8px}
+.pop{background:#fff3d6;color:#8a5a00;font-size:14px;font-weight:700;padding:8px 14px;border-bottom:1px solid var(--line)}
+.item{width:100%;text-align:left;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;cursor:pointer;font-size:15px;display:block;font-family:inherit}
+.item.sel{border-color:var(--deep);background:var(--soft)}
+.item.sel .nm::before{content:'✓ ';color:var(--deep);font-weight:700}
+.item .row{display:flex;justify-content:space-between;gap:10px}
+.item .price{font-weight:700;white-space:nowrap}
+.item small{display:block;color:var(--sub);font-size:12px}
+.pick{margin-top:14px;background:var(--soft);border-radius:10px;padding:12px}
+.pick .lbl{font-size:13px;color:var(--sub)}
+.pick ul{margin:4px 0 8px;padding-left:20px;font-size:15px}
+.pick .tot{font-weight:700;font-size:15px}
+.next{width:100%;margin-top:10px;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.nav{display:flex;justify-content:space-between;align-items:center}
+.nav button{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:8px;padding:6px 14px;font-size:15px;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal .wd{text-align:center;font-size:12px;color:var(--sub)}
+.cal .wd:first-child{color:#c0392b}
+.cal .wd:last-child{color:#2c6fbb}
+.day{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:8px;padding:6px 0;text-align:center;font-size:15px;cursor:pointer;min-height:48px;font-family:inherit}
+.day small{display:block;font-size:11px;color:var(--green)}
+.day:disabled{background:#f1eee6;color:#b5b0a2;cursor:default;border-color:transparent}
+.day:disabled small{color:#b5b0a2}
+.day.sel{background:var(--deep);color:#fff;border-color:var(--deep)}
+.day.sel small{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.slot{border:1px solid var(--green);background:#fff;color:var(--deep);border-radius:8px;padding:10px 0;font-size:16px;cursor:pointer;font-family:inherit}
+.slot.sel{background:var(--deep);color:#fff}
+label{display:block;font-size:14px;font-weight:700;margin-top:12px}
+label .req{color:var(--err);font-size:12px;margin-left:4px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;font-family:inherit;margin-top:4px;background:#fff;color:var(--text)}
+textarea{min-height:80px}
+.radios{display:flex;gap:10px;margin-top:6px}
+.radio{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:500;cursor:pointer}
+.radio input{width:auto;margin:0}
+.radio:has(input:checked){border-color:var(--deep);background:var(--soft)}
+.sum{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;white-space:pre-line}
+.go{width:100%;margin-top:16px;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+.go:disabled{opacity:.6;cursor:default}
+.msg{font-size:13px;color:var(--sub);margin-top:6px}
+.warn{color:var(--err);font-size:14px;margin-top:6px}
+footer{text-align:center;font-size:12px;color:var(--sub);margin-top:24px;line-height:1.8}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="en">ARCISTA</div><h1>ご予約</h1></header>
+<div class="wrap">
+
+  <div class="card" id="s1">
+    <h2><span class="n">1</span>メニューを選ぶ</h2>
+    <div class="msg" style="margin:0 0 6px">いくつでも選べます(眉スタイリングは1つだけ)。選び終わったら、いちばん下の「日にちを選ぶ」を押してください。</div>
+    <div id="menu"><div class="msg">メニューを読み込んでいます…</div></div>
+    <div class="pick" id="pick" hidden>
+      <div class="lbl">選んだメニュー</div>
+      <ul id="pickList"></ul>
+      <div class="tot" id="pickTot"></div>
+      <button type="button" class="next" id="toDate">日にちを選ぶ</button>
+    </div>
+    <div class="msg">料金は税込です。【初回】【2回目特典】は、条件に当てはまる方だけ選べます。</div>
+  </div>
+
+  <div class="card" id="s2" hidden>
+    <h2><span class="n">2</span>日にちを選ぶ</h2>
+    <div class="nav">
+      <button type="button" id="prev">‹ 前の月</button>
+      <strong id="calTitle"></strong>
+      <button type="button" id="next">次の月 ›</button>
+    </div>
+    <div class="cal" id="calGrid"></div>
+    <div class="msg" id="calMsg"></div>
+  </div>
+
+  <div class="card" id="s3" hidden>
+    <h2><span class="n">3</span>時間を選ぶ</h2>
+    <div class="warn" id="slotNote"></div>
+    <div class="slots" id="slots"></div>
+    <div class="msg" id="slotMsg"></div>
+  </div>
+
+  <div class="card" id="s4" hidden>
+    <h2><span class="n">4</span>お客様の情報</h2>
+    <div class="sum" id="sum"></div>
+    <label>お名前<span class="req">必須</span></label>
+    <input type="text" id="name" autocomplete="name">
+    <label>電話番号<span class="req">必須</span></label>
+    <input type="tel" id="phone" autocomplete="tel">
+    <label>性別<span class="req">必須</span></label>
+    <div class="radios">
+      <label class="radio"><input type="radio" name="gender" value="女性">女性</label>
+      <label class="radio"><input type="radio" name="gender" value="男性">男性</label>
+    </div>
+    <label for="age">年齢<span class="req">必須</span></label>
+    <input type="number" id="age" inputmode="numeric" min="0" max="120" placeholder="例:35">
+    <label>メールアドレス(確認メールが届きます)</label>
+    <input type="email" id="email" autocomplete="email">
+    <label>ご要望・ご質問</label>
+    <textarea id="note" placeholder="例:顔・VIOもお願いしたいです"></textarea>
+    <div class="warn" id="err"></div>
+    <button type="button" class="go" id="send">この内容で予約する</button>
+  </div>
+
+  <div class="card" id="done" hidden>
+    <h2>ご予約を受け付けました</h2>
+    <div class="sum" id="doneInfo"></div>
+    <p id="mailNote"></p>
+    <p>変更・キャンセルは、LINE(@804rrtrj)またはお電話(0952-20-4353)でご連絡ください。施術中は電話に出られないことがあります。</p>
+  </div>
+
+  <footer>
+    EYEBLOW SALON ARCISTA<br>
+    佐賀県三養基郡上峰町大字坊所1834-5 プレミアム上峰E号<br>
+    営業時間 平日10:00〜21:00 / 土日祝10:00〜19:00<br>
+    定休日 毎週月曜日・第3日曜日
+  </footer>
+</div>
+
+<script>
+// ===== Apps Script(予約の受付)のURL =====
+const API_URL = 'https://script.google.com/macros/s/AKfycbzo8WbLZhx-qSW-HrhDWom1a6CaFW49QN_-avgwk0KfLUEtTzykRMLi_vt3BGddYbbs/exec';
+
+// Apps Scriptに問い合わせる
+function api_(fn, args) {
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: fn, args: args || [] })
+  }).then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j || j.error) throw new Error((j && j.error) || 'error');
+      return j.result;
+    });
+}
+
+// 今までの画面と同じ書き方(google.script.run)で使えるようにする
+const google = { script: {} };
+Object.defineProperty(google.script, 'run', {
+  get: function () {
+    let ok = function () {}, ng = function () {};
+    const r = {
+      withSuccessHandler: function (f) { ok = f; return r; },
+      withFailureHandler: function (f) { ng = f; return r; }
+    };
+    ['getMonthAvailability', 'getSlots', 'createBooking'].forEach(function (fn) {
+      r[fn] = function () {
+        api_(fn, Array.prototype.slice.call(arguments)).then(function (v) { ok(v); }, function (e) { ng(e); });
+      };
+    });
+    return r;
+  }
+});
+
+let MENU = [];
+let CFG = { daysAhead: 60 };
+
+const $ = function (id) { return document.getElementById(id); };
+const pad = function (n) { return (n < 10 ? '0' : '') + n; };
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+
+const now = new Date();
+const todayStr = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+const minYm = todayStr.slice(0, 7);
+let maxYm = minYm;
+function setMaxYm() {
+  const maxD = new Date(now.getTime() + CFG.daysAhead * 86400000);
+  maxYm = maxD.getFullYear() + '-' + pad(maxD.getMonth() + 1);
+}
+
+// menus = 選んだメニュー(複数)
+let sel = { menus: [], date: null, time: null };
+let viewYm = minYm;
+let calToken = 0, slotToken = 0;
+const itemBtns = {};   // メニューid -> ボタン
+const catCounts = [];  // カテゴリーごとの「選択中の数」表示
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function yen(n) { return n === 0 ? '無料' : n.toLocaleString('ja-JP') + '円'; }
+function durLabel(m) {
+  if (m < 60) return m + '分';
+  return Math.floor(m / 60) + '時間' + (m % 60 ? (m % 60) + '分' : '');
+}
+function dateLabel(ds) {
+  const d = new Date(Number(ds.slice(0, 4)), Number(ds.slice(5, 7)) - 1, Number(ds.slice(8, 10)));
+  return Number(ds.slice(5, 7)) + '月' + Number(ds.slice(8, 10)) + '日(' + WD[d.getDay()] + ')';
+}
+function show(id) { $(id).hidden = false; }
+function hide(id) { $(id).hidden = true; }
+function scrollTo_(id) { setTimeout(function () { $(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); }
+function menuIds() { return sel.menus.map(function (m) { return m.id; }); }
+function totals() {
+  let min = 0, price = 0;
+  sel.menus.forEach(function (m) { min += m.min; price += m.price; });
+  return { min: min, price: price };
+}
+
+// ----- 1. メニュー(複数選べる) -----
+function renderMenu() {
+  const box = $('menu');
+  box.innerHTML = '';
+  MENU.forEach(function (c, ci) {
+    const cat = el('div', 'cat');
+    const hd = el('button');
+    hd.type = 'button';
+    const arrow = el('span', null, '＋');
+    const left = el('span', null, c.cat);
+    const cnt = el('span', 'cnt');
+    left.appendChild(cnt);
+    catCounts[ci] = cnt;
+    hd.appendChild(left);
+    hd.appendChild(arrow);
+    const body = el('div', 'body');
+    if (c.note) body.appendChild(el('div', 'catnote', c.note));
+    c.items.forEach(function (it) {
+      const b = el('button', 'item');
+      b.type = 'button';
+      const row = el('div', 'row');
+      row.appendChild(el('span', 'nm', it.name));
+      row.appendChild(el('span', 'price', yen(it.price)));
+      b.appendChild(row);
+      b.appendChild(el('small', null, '所要時間 約' + durLabel(it.min) + (it.note ? '　' + it.note : '')));
+      b.onclick = function () { toggleMenu(it, c); };
+      itemBtns[it.id] = b;
+      body.appendChild(b);
+    });
+    hd.onclick = function () {
+      cat.classList.toggle('open');
+      arrow.textContent = cat.classList.contains('open') ? '－' : '＋';
+    };
+    cat.appendChild(hd);
+    if (c.pop) cat.appendChild(el('div', 'pop', c.pop));
+    cat.appendChild(body);
+    box.appendChild(cat);
+  });
+}
+
+function toggleMenu(it, cat) {
+  const idx = sel.menus.findIndex(function (m) { return m.id === it.id; });
+  if (idx >= 0) {
+    sel.menus.splice(idx, 1);
+  } else {
+    if (cat.single) {
+      // このカテゴリーは1つだけ。ほかに選んでいるものを外す
+      sel.menus = sel.menus.filter(function (m) {
+        return !cat.items.some(function (x) { return x.id === m.id; });
+      });
+    }
+    if (it.group) {
+      sel.menus = sel.menus.filter(function (m) { return m.group !== it.group; });
+    }
+    sel.menus.push(it);
+  }
+  // 見た目を更新
+  Object.keys(itemBtns).forEach(function (id) {
+    itemBtns[id].classList.toggle('sel', sel.menus.some(function (m) { return m.id === id; }));
+  });
+  MENU.forEach(function (c, ci) {
+    const n = c.items.filter(function (x) { return sel.menus.some(function (m) { return m.id === x.id; }); }).length;
+    catCounts[ci].textContent = n ? '(' + n + '件 選択中)' : '';
+  });
+  // メニューを変えたら、日にち以降はやり直し
+  sel.date = null; sel.time = null;
+  calToken++; slotToken++;
+  hide('s2'); hide('s3'); hide('s4');
+  renderPick();
+}
+
+function renderPick() {
+  if (!sel.menus.length) { hide('pick'); return; }
+  const list = $('pickList');
+  list.innerHTML = '';
+  sel.menus.forEach(function (m) { list.appendChild(el('li', null, m.name + '(' + yen(m.price) + ')')); });
+  const t = totals();
+  $('pickTot').textContent = '合計 ' + yen(t.price) + '　/　所要時間 約' + durLabel(t.min);
+  show('pick');
+}
+
+$('toDate').onclick = function () {
+  if (!sel.menus.length) return;
+  sel.date = null; sel.time = null;
+  hide('s3'); hide('s4');
+  viewYm = minYm;
+  show('s2');
+  loadMonth();
+  scrollTo_('s2');
+};
+
+// ----- 2. カレンダー -----
+function loadMonth() {
+  const tk = ++calToken;
+  $('calTitle').textContent = viewYm.slice(0, 4) + '年' + Number(viewYm.slice(5)) + '月';
+  $('prev').disabled = viewYm <= minYm;
+  $('next').disabled = viewYm >= maxYm;
+  $('calGrid').innerHTML = '';
+  $('calMsg').textContent = '空き状況を確認しています…';
+  google.script.run
+    .withSuccessHandler(function (av) { if (tk === calToken) drawCal(av || {}); })
+    .withFailureHandler(function () { if (tk === calToken) $('calMsg').textContent = '読み込めませんでした。ページを開き直してください。'; })
+    .getMonthAvailability(menuIds(), viewYm);
+}
+
+function drawCal(av) {
+  const y = Number(viewYm.slice(0, 4)), m = Number(viewYm.slice(5));
+  const grid = $('calGrid');
+  grid.innerHTML = '';
+  WD.forEach(function (w) { grid.appendChild(el('div', 'wd', w)); });
+  const firstDow = new Date(y, m - 1, 1).getDay();
+  const days = new Date(y, m, 0).getDate();
+  for (let i = 0; i < firstDow; i++) grid.appendChild(el('div'));
+  let any = false;
+  for (let d = 1; d <= days; d++) {
+    const ds = viewYm + '-' + pad(d);
+    const b = el('button', 'day');
+    b.type = 'button';
+    b.appendChild(document.createTextNode(String(d)));
+    if (av[ds]) {
+      any = true;
+      b.appendChild(el('small', null, '○'));
+      b.onclick = function () { pickDate(ds, b); };
+    } else {
+      b.disabled = true;
+      b.appendChild(el('small', null, ds < todayStr ? '' : '×'));
+    }
+    if (sel.date === ds) b.classList.add('sel');
+    grid.appendChild(b);
+  }
+  $('calMsg').textContent = any ? '○の日を選んでください。(×は、満席またはお休みです)' : 'この月は空きがありません。次の月をご覧ください。メニューが多いと、空きが少なくなります。';
+}
+
+$('prev').onclick = function () {
+  if (viewYm <= minYm) return;
+  let y = Number(viewYm.slice(0, 4)), m = Number(viewYm.slice(5)) - 1;
+  if (m < 1) { m = 12; y--; }
+  viewYm = y + '-' + pad(m);
+  loadMonth();
+};
+$('next').onclick = function () {
+  if (viewYm >= maxYm) return;
+  let y = Number(viewYm.slice(0, 4)), m = Number(viewYm.slice(5)) + 1;
+  if (m > 12) { m = 1; y++; }
+  viewYm = y + '-' + pad(m);
+  loadMonth();
+};
+
+function pickDate(ds, btn) {
+  document.querySelectorAll('.day.sel').forEach(function (x) { x.classList.remove('sel'); });
+  btn.classList.add('sel');
+  sel.date = ds; sel.time = null;
+  $('slotNote').textContent = '';
+  hide('s4');
+  show('s3');
+  loadSlots();
+  scrollTo_('s3');
+}
+
+// ----- 3. 時間 -----
+function loadSlots() {
+  const tk = ++slotToken;
+  $('slots').innerHTML = '';
+  $('slotMsg').textContent = '空き時間を確認しています…';
+  google.script.run
+    .withSuccessHandler(function (list) {
+      if (tk !== slotToken) return;
+      const box = $('slots');
+      box.innerHTML = '';
+      (list || []).forEach(function (t) {
+        const b = el('button', 'slot', t);
+        b.type = 'button';
+        b.onclick = function () { pickTime(t, b); };
+        box.appendChild(b);
+      });
+      $('slotMsg').textContent = (list && list.length) ? '開始時間を選んでください。' : 'この日は空きがありません。別の日をお選びください。';
+    })
+    .withFailureHandler(function () { if (tk === slotToken) $('slotMsg').textContent = '読み込めませんでした。もう一度お試しください。'; })
+    .getSlots(menuIds(), sel.date);
+}
+
+function pickTime(t, btn) {
+  document.querySelectorAll('.slot.sel').forEach(function (x) { x.classList.remove('sel'); });
+  btn.classList.add('sel');
+  sel.time = t;
+  const tot = totals();
+  const lines = [dateLabel(sel.date) + ' ' + t + ' 〜'];
+  sel.menus.forEach(function (m) { lines.push('・' + m.name); });
+  lines.push('合計 ' + yen(tot.price) + ' / 約' + durLabel(tot.min));
+  $('sum').textContent = lines.join('\n');
+  $('err').textContent = '';
+  show('s4');
+  scrollTo_('s4');
+}
+
+// ----- 4. 送信 -----
+$('send').onclick = function () {
+  const name = $('name').value.trim();
+  const phone = $('phone').value.trim();
+  const email = $('email').value.trim();
+  const note = $('note').value.trim();
+  const gEl = document.querySelector('input[name="gender"]:checked');
+  const gender = gEl ? gEl.value : '';
+  const age = $('age').value.trim();
+  $('err').textContent = '';
+  if (!sel.menus.length || !sel.date || !sel.time) { $('err').textContent = 'メニュー・日にち・時間を選んでください。'; return; }
+  if (!name || !phone) { $('err').textContent = 'お名前と電話番号を入れてください。'; return; }
+  if (!gender) { $('err').textContent = '性別を選んでください。'; return; }
+  if (!/^\d{1,3}$/.test(age) || Number(age) > 120) { $('err').textContent = '年齢を数字で入れてください。'; return; }
+  const btn = $('send');
+  btn.disabled = true;
+  btn.textContent = '送信中…';
+  google.script.run
+    .withSuccessHandler(function (r) {
+      if (r && r.ok) {
+        hide('s1'); hide('s2'); hide('s3'); hide('s4');
+        $('doneInfo').textContent = r.when + '\n' + r.menu + '\n合計 ' + yen(r.price);
+        $('mailNote').textContent = email ? 'ご入力のメールアドレスに、確認メールをお送りしました。' : '';
+        show('done');
+        window.scrollTo(0, 0);
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = 'この内容で予約する';
+      const msg = (r && r.message) || 'うまく送れませんでした。もう一度お試しください。';
+      if (/埋まりました/.test(msg)) {
+        sel.time = null;
+        hide('s4');
+        loadSlots();
+        $('slotNote').textContent = msg;
+        scrollTo_('s3');
+      } else {
+        $('err').textContent = msg;
+      }
+    })
+    .withFailureHandler(function () {
+      btn.disabled = false;
+      btn.textContent = 'この内容で予約する';
+      $('err').textContent = '通信に失敗しました。予約が入ったかわからない場合は、LINEかお電話でご確認ください。';
+    })
+    .createBooking({ menuIds: menuIds(), date: sel.date, time: sel.time, name: name, phone: phone, gender: gender, age: Number(age), email: email, note: note });
+};
+
+// ----- はじめに、メニューを読み込む -----
+api_('init').then(function (d) {
+  MENU = d.menu || [];
+  if (d.settings && d.settings.daysAhead) CFG.daysAhead = d.settings.daysAhead;
+  setMaxYm();
+  renderMenu();
+}, function () {
+  $('menu').innerHTML = '';
+  $('menu').appendChild(el('div', 'warn', 'メニューを読み込めませんでした。少し待ってから、ページを開き直してください。'));
+});
+</script>
+</body>
+</html>
