@@ -454,6 +454,7 @@ $('send').onclick = function () {
         $('doneInfo').textContent = r.when + '\n' + r.menu + '\n合計 ' + yen(r.price);
         $('mailNote').textContent = email ? 'ご入力のメールアドレスに、確認メールをお送りしました。' : '';
         show('done');
+        if (typeof gtag === 'function') { gtag('event', 'reservation_complete'); }
         window.scrollTo(0, 0);
         return;
       }
