@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARCISTA 口コミアンケート</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1530);--ink:light-dark(#111a33,#eef2ff);--blue:#1f4fbf;--soft:light-dark(#eef3ff,#16224a);--line:light-dark(#cfd9f2,#2a3a6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",sans-serif}
+header{background:var(--blue);color:#fff;padding:36px 20px 28px;text-align:center}
+header h1{margin:0;font-size:34px;line-height:1.1;letter-spacing:.04em}
+header p{margin:10px 0 0;font-size:16px}
+main{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+.trial{font-size:13px;text-align:center;opacity:.75;margin:0 0 16px}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:700;font-size:17px;margin-bottom:10px}
+legend small{font-weight:400;font-size:13px;opacity:.75;margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0}
+.opts span{display:inline-block;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--soft);cursor:pointer}
+.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts input:focus-visible+span{outline:3px solid #7aa2ff;outline-offset:2px}
+textarea{width:100%;font:16px/1.6 inherit;font-family:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button,.go{display:block;width:100%;min-height:52px;border:0;border-radius:26px;font:700 17px inherit;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none;line-height:52px}
+#make{background:var(--blue);color:#fff}
+#out{display:none;margin-top:26px;padding:18px;border-radius:14px;background:var(--soft)}
+#out h2{margin:0 0 8px;font-size:18px}
+#out p{margin:0 0 10px;font-size:14px}
+#copy{background:var(--ink);color:var(--bg);margin-top:12px}
+.go{background:#fff;color:var(--blue);border:2px solid var(--blue);margin-top:10px}
+#msg{min-height:1.4em;font-size:14px;text-align:center;margin:8px 0 0}
+#warn{color:#c1121f;font-size:14px;min-height:1.2em}
+</style>
+</head>
+<body>
+<header>
+<h1>ARCISTA</h1>
+<p>ご感想アンケート(1分ほど)</p>
+</header>
+<main>
+<p class="trial">答えた内容はどこにも送られません。</p>
+<form id="f">
+<div id="qs"></div>
+<fieldset>
+<legend>Q5. ひとこと<small>自由にどうぞ</small></legend>
+<textarea id="free" rows="3" placeholder="うれしかったこと、印象に残ったことなど"></textarea>
+</fieldset>
+<p id="warn"></p>
+<button id="make" type="submit">口コミの下書きを作る</button>
+</form>
+<section id="out">
+<h2>口コミの下書き</h2>
+<p>自由に書きかえてください。ご自分の言葉にすると、より伝わります。</p>
+<textarea id="text" rows="7"></textarea>
+<button id="copy" type="button">文章をコピーする</button>
+<p id="msg"></p>
+<a class="go" href="https://g.page/r/CSi-3g2gHFnNEAE/review">Googleの口コミを開く</a>
+</section>
+</main>
+<script>
+{
+const Q=[
+{id:'q1',t:'Q1. 今日受けたメニューは？',s:'いくつでも',multi:1,o:['眉毛','メンズ脱毛','レディース脱毛','ヘッドスパ','シミ取り','その他']},
+{id:'q2',t:'Q2. どちらから来られましたか？',o:['三養基郡','神埼郡','鳥栖市','神埼市','佐賀市','その他']},
+{id:'q3',t:'Q3. よかったところは？',s:'3つまで',multi:1,max:3,o:['カウンセリングが丁寧','仕上がりが自然','痛みが少なかった','落ち着いた雰囲気','予約が取りやすい','料金がわかりやすい','スタッフが話しやすい','安心して任せられる']},
+{id:'q4',t:'Q4. どんな人におすすめしたいですか？',o:['初めてサロンに行く人','男性','忙しい人','眉に悩んでいる人','ムダ毛の自己処理に悩む人','シミが気になる人','疲れをいやしたい人']}
+];
+const $=i=>document.getElementById(i);
+$('qs').innerHTML=Q.map(q=>`<fieldset><legend>${q.t}${q.s?`<small>${q.s}</small>`:''}</legend><div class="opts">${q.o.map((v,k)=>`<label><input type="${q.multi?'checkbox':'radio'}" name="${q.id}" id="${q.id}-${k}" value="${v}"><span>${v}</span></label>`).join('')}</div></fieldset>`).join('');
+const got=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(e=>e.value);
+document.querySelectorAll('input[name=q3]').forEach(e=>e.addEventListener('change',()=>{if(got('q3').length>3){e.checked=false;$('warn').textContent='よかったところは3つまで選べます。'}else $('warn').textContent=''}));
+const menuWord={'眉毛':'眉毛の施術','その他':''};
+$('f').addEventListener('submit',ev=>{
+ev.preventDefault();
+const m=got('q1').map(v=>menuWord[v]??v).filter(Boolean);
+const menu=m.length?m.join('と'):'施術';
+const a=got('q2')[0];const area=a&&a!=='その他'?a:'';
+const g=got('q3');const good=g.map(v=>(/(丁寧|自然|雰囲気)$/.test(v)?v+'な':v)+'ところ').join('、');
+const rec=got('q4')[0]||'';
+const free=$('free').value.trim();
+const end=free?(/[。！!?？]$/.test(free)?free:free+'。'):'';
+const shop=m.some(x=>x.includes('眉毛'))&&Math.random()<0.5?'上峰町の眉毛サロン、ARCISTAさん':'上峰町のARCISTAさん';
+const forms=[
+()=>`${area?area+'から、':''}${shop}で${menu}を受けました。${good?good+'がよかったです。':''}${rec?rec+'におすすめです。':''}${end}`,
+()=>`佐賀県${shop}で${menu}をお願いしました。${good?good+'が特によかったです。':''}${area?area+'からも通いやすいです。':''}${end}`,
+()=>`${menu}で${shop}を利用しました。${good?good+'が印象に残っています。':''}${rec?rec+'にぜひおすすめしたいです。':''}${end}`,
+()=>`${shop}に行きました。${menu}をお願いして、${good?good+'が気に入りました。':'満足しています。'}${end}`,
+()=>`${area?area+'から通っています。':''}佐賀県${shop}は${good?good+'が魅力のサロンです。':'通いやすいサロンです。'}${menu}を受けました。${rec?rec+'に合うと思います。':''}${end}`,
+()=>`${shop}で${menu}を受けました。${good?good+'がうれしかったです。':''}${rec?rec+'に紹介したいサロンです。':''}${end}`
+];
+$('text').value=forms[Math.floor(Math.random()*forms.length)]();
+$('msg').textContent='';
+$('out').style.display='block';
+$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+$('copy').addEventListener('click',()=>{
+navigator.clipboard.writeText($('text').value).then(()=>{$('msg').textContent='コピーしました。'}).catch(()=>{$('text').select();$('msg').textContent='文章を長押しでコピーしてください。'});
+});
+}
+</script>
+
+</body>
+</html>
