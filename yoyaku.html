@@ -156,6 +156,14 @@ footer{text-align:center;font-size:12px;color:var(--sub);margin-top:24px;line-he
 // ===== Apps Script(予約の受付)のURL =====
 const API_URL = 'https://script.google.com/macros/s/AKfycbzo8WbLZhx-qSW-HrhDWom1a6CaFW49QN_-avgwk0KfLUEtTzykRMLi_vt3BGddYbbs/exec';
 
+// 予約の途中の段階をGA4に記録する(各段階1回だけ。個人情報は送らない)
+const stepSent_ = {};
+function trackStep_(step) {
+  if (stepSent_[step]) return;
+  stepSent_[step] = true;
+  if (typeof gtag === 'function') { gtag('event', 'booking_step', { step: step }); }
+}
+
 // Apps Scriptに問い合わせる
 function api_(fn, args) {
   return fetch(API_URL, {
@@ -290,6 +298,7 @@ function toggleMenu(it, cat) {
       sel.menus = sel.menus.filter(function (m) { return m.group !== it.group; });
     }
     sel.menus.push(it);
+    trackStep_('menu');
   }
   // 見た目を更新
   Object.keys(itemBtns).forEach(function (id) {
@@ -387,6 +396,7 @@ function pickDate(ds, btn) {
   document.querySelectorAll('.day.sel').forEach(function (x) { x.classList.remove('sel'); });
   btn.classList.add('sel');
   sel.date = ds; sel.time = null;
+  trackStep_('date');
   $('slotNote').textContent = '';
   hide('s4');
   show('s3');
@@ -420,6 +430,7 @@ function pickTime(t, btn) {
   document.querySelectorAll('.slot.sel').forEach(function (x) { x.classList.remove('sel'); });
   btn.classList.add('sel');
   sel.time = t;
+  trackStep_('time');
   const tot = totals();
   const lines = [dateLabel(sel.date) + ' ' + t + ' 〜'];
   sel.menus.forEach(function (m) { lines.push('・' + m.name); });
@@ -432,6 +443,7 @@ function pickTime(t, btn) {
 
 // ----- 4. 送信 -----
 $('send').onclick = function () {
+  trackStep_('submit');
   const name = $('name').value.trim();
   const phone = $('phone').value.trim();
   const email = $('email').value.trim();
