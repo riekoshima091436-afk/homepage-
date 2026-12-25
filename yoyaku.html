@@ -72,6 +72,9 @@ textarea{min-height:80px}
 .links{display:flex;gap:10px;margin-top:28px}
 .links a{flex:1;display:block;text-align:center;background:#fff;border:2px solid var(--green);color:var(--deep);border-radius:999px;padding:12px 6px;font-size:15px;font-weight:700;text-decoration:none}
 footer{text-align:center;font-size:12px;color:var(--sub);margin-top:24px;line-height:1.8}
+.loading{text-align:center;padding:28px 0;font-size:14px;color:var(--sub)}
+.spin{width:44px;height:44px;margin:0 auto 12px;border:4px solid var(--line);border-top-color:var(--deep);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -82,7 +85,7 @@ footer{text-align:center;font-size:12px;color:var(--sub);margin-top:24px;line-he
   <div class="card" id="s1">
     <h2><span class="n">1</span>メニューを選ぶ</h2>
     <div class="msg" style="margin:0 0 6px">いくつでも選べます(眉スタイリングは1つだけ)。選び終わったら、いちばん下の「日にちを選ぶ」を押してください。</div>
-    <div id="menu"><div class="msg">メニューを読み込んでいます…</div></div>
+    <div id="menu"><div class="loading"><div class="spin"></div><div>メニューを読み込んでいます…</div></div></div>
     <div class="pick" id="pick" hidden>
       <div class="lbl">選んだメニュー</div>
       <ul id="pickList"></ul>
@@ -233,6 +236,14 @@ function dateLabel(ds) {
   const d = new Date(Number(ds.slice(0, 4)), Number(ds.slice(5, 7)) - 1, Number(ds.slice(8, 10)));
   return Number(ds.slice(5, 7)) + '月' + Number(ds.slice(8, 10)) + '日(' + WD[d.getDay()] + ')';
 }
+// 読み込み中のぐるぐるを出す(結果の文字を入れると、自動で消える)
+function showLoading(id, text) {
+  const box = el('div', 'loading');
+  box.appendChild(el('div', 'spin'));
+  box.appendChild(el('div', null, text));
+  $(id).innerHTML = '';
+  $(id).appendChild(box);
+}
 function show(id) { $(id).hidden = false; }
 function hide(id) { $(id).hidden = true; }
 function scrollTo_(id) { setTimeout(function () { $(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50); }
@@ -342,7 +353,7 @@ function loadMonth() {
   $('prev').disabled = viewYm <= minYm;
   $('next').disabled = viewYm >= maxYm;
   $('calGrid').innerHTML = '';
-  $('calMsg').textContent = '空き状況を確認しています…';
+  showLoading('calMsg', '空き状況を確認しています…');
   google.script.run
     .withSuccessHandler(function (av) { if (tk === calToken) drawCal(av || {}); })
     .withFailureHandler(function () { if (tk === calToken) $('calMsg').textContent = '読み込めませんでした。ページを開き直してください。'; })
@@ -408,7 +419,7 @@ function pickDate(ds, btn) {
 function loadSlots() {
   const tk = ++slotToken;
   $('slots').innerHTML = '';
-  $('slotMsg').textContent = '空き時間を確認しています…';
+  showLoading('slotMsg', '空き時間を確認しています…');
   google.script.run
     .withSuccessHandler(function (list) {
       if (tk !== slotToken) return;
